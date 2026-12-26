@@ -1,0 +1,202 @@
+# The only place with numbers. Units are in the names. Tags: [design] our choice, [measure] typical value to check on the real part,
+# [official] read from the SO-100's own CAD (TheRobotStudio/SO-ARM100, Apache-2.0), [owned] proven in another Olivaw robot.
+#
+# Frame W, the wrist: origin on the outer face of motor 5's horn (the roll horn), z forward along the roll axis, x towards the fixed jaw, y along
+# motor 6's axis (its driven horn is at +y). The wrist camera sits at -y.
+# Frame S, a shoe: origin in the middle of the shoulder plane, z forward (into the shoe), x outwards (away from the other jaw), y sideways.
+#   fixed side:  x_w = +side_x + x_s,  y_w = +y_s        moving side, motor 6 at 0: x_w = -side_x - x_s,  y_w = -y_s
+# Both sides use the same shoe: a tool half fits left and right.
+
+[project]                       # The name lives here. `scripts/rename.py` writes it into README.md, NOTICE and the manual; `scripts/verify.sh` checks them
+name = "M.A.N.I.T.A.S."
+slug = "manitas"
+words = "Modular Arm, Nimble Interchangeable Tools, Automatic Swap"
+state = "working title"
+link = "https://github.com/Project-Olivaw/so100-tools"
+
+[arm]                           # [official] motor 6 as the standard gripper holds it
+motor6_x_mm = -20.2
+motor6_z_mm = 24.4
+motor6_ridge_y_mm = 17.0        # the servo part's z = 0 (highest face of its output cover) in W. Standard jaw: 16.9 to 17.2
+tip_z_mm = 106.0                # the standard jaws end here
+fixed_pads_x_mm = [[47.0, 14.0], [67.0, 12.6], [87.0, 10.9], [97.0, 8.9]]   # from this z on, the fixed jaw's inner face is at this x
+
+[side]                          # where the two stubs stand
+x_mm = 20.2                     # [design] over motor 6's axis, and the mirror of it: both halves of a tool can be the same part
+shoulder_z_mm = 48.5            # [design] the plane a shoe rests on. The bridge of the moving side needs the room below
+
+[stub]                          # the tapered plug on the arm
+length_mm = 29.0                # [design]
+root_half_x_mm = 5.7            # [design]
+root_half_y_mm = 8.0            # [design]
+root_corner_mm = 3.4            # [design] 45 degree corners: the V faces that centre a shoe
+tip_half_x_mm = 3.7             # [design]
+tip_half_y_mm = 5.8             # [design]
+tip_corner_mm = 2.2             # [design]
+gap_mm = 0.15                   # [measure] free space on the sides that do not touch: the fit test has 0.10, 0.15 and 0.22
+contact_mm = 0.02               # [measure] the same on the V faces that do touch: they are drawn almost at size
+relief_mm = 0.35                # [design] free space between the two contact bands
+band_root_mm = [0.4, 4.4]       # [design] contact band at the shoulder, on the outer V
+band_tip_mm = [20.5, 25.5]      # [design] contact band near the end, on the inner V
+
+[shoe]
+ring_bevel_mm = 1.6             # [design] 45 degree bevels on both sides of the groove: the way in for the plate is this much wider on each side
+wall_mm = 2.2                   # [design]
+floor_mm = 2.4                  # [design] under the end of the stub
+flange_mm = 2.4                 # [design] the ring stands out this much
+flange_z_mm = [0.0, 3.2]        # [design]
+groove_z_mm = [3.2, 8.4]        # [design] the rack's plate goes in here
+shoulder_z_mm = [8.4, 11.4]     # [design] the lower ring: holds the shoe down when the arm pulls out
+mouth_mm = 1.6                  # [design] chamfer of the opening
+thumb_half_mm = 5.5             # [design] here the outer side is cut back, so that a thumb can press the nose
+outer_relief_mm = 0.3           # [design] the arm's shoulder is lower under the outer half, so the latch presses the shoe on the inner pads
+ring_edge_mm = 0.8              # [design] chamfer inside the ring: room for the plate to hold the latch open
+
+[latch]                         # a printed leaf spring in each stub, PETG
+width_mm = 8.0                  # [design]
+leaf_mm = 1.0                   # [design]
+foot_z_mm = [21.6, 26.9]        # [design] screwed here with one M2 x 5, in a slot: the setting shoe of the fit test finds its place
+nose_z_mm = [3.2, 9.4]          # [design] the nose hooks under the ring; its other side is a ramp, so a shoe also clicks on by hand
+nose_out_mm = 2.5               # [design] over the stub's face when home
+slope_deg = 10.0                # [design] pulls the shoe tight; under the friction angle, so load does not open it
+preload_mm = 0.5                # [design] the leaf still pushes this far when it is home
+tip_chamfer_mm = 0.7            # [design] the last bit lets go by itself
+
+[rack]
+plate_mm = 4.2                  # [design] the groove is 5.2: half a millimetre free on both sides, because the arm brings the tool a little tilted
+slot_edge_mm = 0.7              # [design] 45 degree bevels along the slots on both faces: a sharp edge caught the ring in the simulator
+slot_gap_mm = 0.35              # [design] per side
+thin_mm = 2.2                   # [design] where the slot is a funnel the plate is only this thick, flush with its front: a rim of the shoe never gets
+                                # caught between funnel and plate. The arm aims in the middle of the room this leaves in the groove
+ramp_mm = 3.5                   # [design] full thickness is reached this much below the funnel, where the slot is straight
+straight_mm = 5.5               # [design] the slot is straight up to this much over the shoe's axis: it must cover the latch's nose
+funnel_mm = 3.4                 # [design] above that the slot opens by this much on each side, not much more than the rim of a shoe
+funnel_run_mm = 10.0            # [design] within this height
+half_width_mm = 38.5            # [design] wide enough that the thin posts beside the funnels do not break
+rib_mm = [3.0, 13.0]            # [design] two ribs behind the plate, thickness and depth
+foot_mm = 4.0                   # [design]
+foot_r_mm = [218.0, 288.0]      # [design] the foot is a sector of a ring round the arm's pan axis
+seat_u_mm = 200.0               # [design] pan axis to the origin of W when a tool sits in the rack: sim/seat.py
+seat_z_mm = 110.0               # [design] height of the roll axis over the table then
+station_deg = 20.0              # [design] pan angle between neighbours
+back_mm = 40.0                  # [design] straight back until the stubs are clear
+click_mm = 16.5                 # [design] this high the plate has let go of the noses but still holds the shoes: here the arm pushes once more, click
+up_mm = 48.0                    # [design] straight up until the shoes are clear of the slots
+
+[fit]                           # Owner's Ender-3 V3 KE, black PETG and PLA+, "fit" preset. The servo's fit is not here: olivaw_parts/sts3215_fit.toml
+insert_hole_mm = 4.0            # [owned] POTRO: M3 heat-set insert 4.6 x 5.7, hole standing
+insert_hole_side_mm = 4.2       # [measure] the same where the hole prints lying
+insert_depth_mm = 6.2           # [owned] POTRO
+screw_hole_mm = 3.4             # [owned] POTRO: M3 passes freely
+screw_head_mm = 6.2             # [design] recess for an M3 button or socket head
+m2_pilot_mm = 1.7               # [measure] an M2 screw cuts its own thread
+m2_hole_mm = 2.3                # [design]
+
+[wrist]                         # the part that holds motor 6 and the fixed stub
+wall_mm = 2.4                   # [design]
+hub_dia_mm = 24.0               # [official]
+hub_mm = 5.0                    # [official] the arm behind it needs this room
+horn_bolt_half_mm = 4.95        # [official] four M3 on a 14 mm circle
+
+[knuckle]                       # the part that turns with motor 6 and carries the moving stub
+plate_mm = 3.0                  # [design] M3 x 6 reach 3 mm into the horn
+bridge_z_mm = 18.8              # [design] from motor 6's axis: the bridge passes over its case down to the empty stop
+span_extra_mm = 0.15            # [measure] over the servo's horn span
+
+[card]                          # the code card, printed flat in white with black bars, glued into its frame
+size_mm = [10.0, 17.0, 1.0]     # [design]
+gap_mm = 0.15                   # [design] per side
+
+[camera]                        # the wrist camera, a 32 x 32 mm USB board, on a door with a mast
+at_mm = [0.0, -64.0, 2.0]       # [design] centre of the board in W
+look_at_z_mm = 100.0            # [design] it looks at this point of the roll axis
+board_mm = 32.0                 # [measure]
+holes_mm = 28.0                 # [measure] square pattern of its M2 holes
+
+[mass]                          # printed density x how full the slicer makes such small parts
+petg_g_cm3 = 1.27
+pla_g_cm3 = 1.24
+tpu_g_cm3 = 1.21
+fill_rigid = 0.86               # [measure] 5 walls and 35 % infill on thin parts: compare with the slicer's grams
+fill_tpu = 0.80                 # [measure]
+
+[strength]                      # what the calculations use
+petg_layer_mpa = 40.0           # [measure] tension along the layers
+petg_across_mpa = 20.0          # [measure] tension across the layers
+petg_e_mpa = 2000.0             # [measure] stiffness
+petg_strain_max = 0.02          # [design] for a leaf that bends thousands of times; PETG yields near 0.04
+friction = [0.15, 0.30, 0.40]   # [measure] PETG on PETG: low, usual, high
+motor_stall_nm = 2.94           # Waveshare table, 12 V
+motor_rated_nm = 0.98           # Waveshare table, 12 V
+gripper_limit = 0.5             # LeRobot writes Max_Torque_Limit = 500 of 1000 to the gripper
+
+[rail]                          # soft tips slide on this dovetail from the side; one M3 holds them
+foot_mm = 1.2                   # [design] the shoe's floor carries on this much below the neck
+neck_half_mm = 4.6              # [design]
+head_half_mm = 7.0              # [design]
+height_mm = 7.0                 # [design]
+width_mm = 16.0                 # [design] along y
+gap_mm = 0.10                   # [measure] per side, TPU over PETG
+wall_mm = 2.2                   # [design] of the soft tip round the rail
+
+# Angles of motor 6 count from the docking angle (0): there both stubs stand parallel and a tool can be parked. Closing is negative.
+# Each tool stops the closing jaw at its own angle: that is how the arm feels which tool it carries. No tool at all: the knuckle meets the door.
+# grip_percent goes into LeRobot's Max_Torque_Limit for that tool (1000 = stall); LeRobot's own value is 50 %.
+[jaw]
+empty_deg = -24.0               # [design] the stop of the bare arm; calibrate LeRobot with no tool, this is 0 %
+open_deg = 76.0                 # [design] with this end of the range 1 % of LeRobot's gripper value is 1 degree
+spacing_deg = 2.5               # [design] least distance between two tools
+spread_rigid_deg = 0.7          # [measure] expected scatter of the reading towards open: gear play and a stiff tool
+spread_closed_deg = 1.2         # [measure] the same towards closed: a stiff tool gives way a little under the closing jaw
+spread_soft_deg = 2.0           # [measure] a soft tool gives way by up to this much more, always towards closed
+
+[tools.hook]                    # a hook and a gate that closes it
+code = 1
+meet_deg = -2.0
+grip_percent = 15               # [design]
+tip_z_mm = 112.0
+half_y_mm = 6.0
+inside_mm = 20.0                # [design] what fits in the closed hook
+[tools.spatula]
+code = 2
+meet_deg = -4.5
+grip_percent = 12               # [design]
+tip_z_mm = 140.0
+half_y_mm = 17.0
+blade_mm = 1.4
+lean_deg = 25.0                 # [design] the blade lies flat on the table when the tool points this much down
+[tools.tweezer]
+code = 3
+meet_deg = -7.0
+grip_percent = 20               # [design]
+tip_z_mm = 118.0
+half_y_mm = 6.0
+tip_half_y_mm = 1.5
+[tools.fingers]
+code = 4
+meet_deg = -9.5
+grip_percent = 50               # [design]
+tip_z_mm = 106.0                # [official] the standard gripper's length
+half_y_mm = 10.0
+[tools.grab]                    # two half shells, like a clamshell excavator
+code = 5
+meet_deg = -12.0
+grip_percent = 30               # [design]
+tip_z_mm = 121.0
+half_y_mm = 17.0
+wall_mm = 1.4
+floor_up_mm = 8.5               # [design] the floor slopes from the socket to the shell within this height: 45 degrees, no support
+[tools.vee]
+code = 6
+meet_deg = -14.5                # here the teeth meet
+grip_percent = 50               # [design]
+clamp_deg = -11.0               # here they hold the diameter below, centred on the roll axis
+center_dia_mm = 8.0             # [design] range about 5 to 16 mm
+tip_z_mm = 114.0
+half_y_mm = 9.0
+[tools.finray]
+code = 7
+meet_deg = -18.5
+grip_percent = 40               # [design]
+tip_z_mm = 124.0
+half_y_mm = 8.0

@@ -1,0 +1,100 @@
+# Olivaw makerkit file. Do not edit it in a project: change it in olivaw-makerkit and run `kit apply`.
+#
+# Feetech STS3215 (12 V, 30 kg cm, 1:345): the numbers a printed part needs so that a servo slides in by hand,
+# does not rattle, comes out again without a tool on its case, and can move between arms.
+#
+#   pocket = the servo's size + 2 x servo_fit_mm          never type a pocket size anywhere else
+#
+# Two sources, compared on 2026-12-25:
+#   drawing  Waveshare ST3215-2D.zip, the DXF inside (1:1, read with a script, not by eye), dated 2022-06-08
+#            https://files.waveshare.com/upload/0/08/ST3215-2D.zip
+#   step     STEP/SO100/STS3215_03a.step, TheRobotStudio/SO-ARM100 (Apache-2.0), commit 141aea7
+# No servo on the table was measured yet: every value here is [measure] until a calliper says it.
+#
+# The kit's part `sts3215()` in servos.py is drawn from this file, and kit/cad/tests/test_sts3215.py holds it to it.
+#
+# Frame: the kit's `sts3215` part. The output axis is z, horn up. x runs along the case away from the horn end.
+# z = 0 is the highest face of the output-side cover (the ridge). The two ridges are not equally high, so the middle
+# of the case is at z = -17.1 (step -17.0), not at -17.5.
+
+[fit]
+servo_fit_mm = 0.15             # free space per side between the case and the pocket. START VALUE
+state = "not measured"          # "measured" only after a real servo was tried in the printed gauge
+measured_on = ""                # date, plastic, preset, which pocket felt right
+gauge = "RX-Robo-Rider-Arm/hardware/cad/servo-gauge"     # the pockets 0.10, 0.15, 0.20 and 0.25
+lead_in_mm = 0.8                # 45 degree chamfer where the servo enters
+# A wall that stands up on the bed prints at its size. A face that prints as a ceiling (bridge or support above the
+# pocket) hangs lower: give that one face this much more. Same reason as a bearing seat on its side, docs/print.md.
+ceiling_extra_mm = 0.20         # [measure] one 0.20 mm layer; not tried
+horn_recess_extra_mm = 0.40     # on the diameter. The four screws centre the link, the recess only clears the horn
+
+# The free space may differ per plastic. Empty = use servo_fit_mm. Fill in from the gauge, one line per spool tried.
+[fit.by_plastic]
+# "white Rapid PETG" = 0.15
+
+[case]                          # what a pocket uses. Drawing first, the step file in the comment
+length_mm = 45.22               # x                          step 45.40
+width_mm = 24.72                # y                          step 24.80
+core_height_mm = 29.0           # z, the main case           step 28.80
+rails_height_mm = 32.0          # z, rail to rail: the flat strips beside the ridges    step 31.80
+overall_height_mm = 35.0        # z, ridge to ridge          step 34.70
+axis_from_horn_end_mm = 10.11   #                            step 10.20
+horn_end_chamfer_mm = 3.0       # step: the two upright edges at the horn end are cut at 45 degrees; the far end has radius 2
+far_end_radius_mm = 2.0         # step and drawing
+horn_clearance_dia_mm = 21.6    # both covers are cut away round the horn. Drawing 21.6 and 21.8, step 21.2
+cover_from_axis_mm = 5.6        # where the two covers begin. Drawing 5.58, step 5.30
+draft_mm = 0.2                  # drawing: the case is widest in the middle and about this much shorter in x at its covers
+
+[z]                             # heights in the frame above
+ridge_top_mm = 0.0
+rails_top_mm = -1.10            # step -1.10
+core_top_mm = -2.60             # step -2.60
+core_bottom_mm = -31.60         # step -31.40
+rails_bottom_mm = -33.10        # step -32.90
+ridge_bottom_mm = -35.00        # step -34.70
+horn_face_mm = 1.90             # outer face of the output horn     step 1.70
+horn_back_mm = -0.20            # its inner face                    step -0.80: so the horn is 2.1 or 2.5 mm thick [measure]
+rear_horn_face_mm = -34.95      # outer face of the idle rear horn  step -34.70
+rear_horn_back_mm = -33.15      # its inner face                    step -32.60
+
+[ridge]                         # what stands above the rails: a pocket that slides along x needs a channel for each
+output_half_width_mm = 7.0      # step: |y| < 7.0
+output_end_from_axis_mm = 34.5  # step; it begins at the horn clearance
+rear_half_width_mm = 9.25       # drawing: |y| < 9.25                step 9.20
+rear_x_mm = [17.0, 29.4]        # drawing, from the output axis      step 16.6 to 29.9
+
+[holes]                         # 1.6 mm holes for 2 mm self-tapping screws. They wear out: a part that shares servos clamps instead
+dia_mm = 1.6                    # step 1.50, 1.5 mm deep in the model [measure the real depth]
+across_mm = 20.5
+first_row_from_axis_mm = 8.30   # both faces: the row next to the horn (18.41 from the horn end minus 10.11)
+output_second_row_from_axis_mm = 29.00
+rear_second_row_from_axis_mm = 32.75
+
+[horn]                          # both horns: four threaded holes, one centre screw
+dia_mm = 19.2                   # drawing. step 20.0, and the official arms cut a recess of 20.0 to 20.2 [measure]
+bolt_circle_mm = 14.0
+thread = "M3"                   # drawn 2.5 mm, the tap drill of M3
+hub_dia_mm = 9.0                # step: the hub under the output horn
+screw_head_dia_mm = 5.4         # step: the screw in the middle of the output horn
+screw_head_proud_mm = 1.5       # step: it stands this far out of the horn. A link over the horn needs a hole for it [measure]
+screw_clearance_mm = 3.4        # official arms: 3.2 with a 5.4 mm counterbore for the head
+recess_mm = 20.4                # widest horn (20.0) + horn_recess_extra_mm. Cut to dia + 0.4 once the horn is measured
+screw_past_link_max_mm = 3.6    # the screw may stand at most this far out of the link: horn thickness (2.1) + the gap under it (2.4) - 0.9 spare
+screw_past_link_min_mm = 2.0    # four turns of M3
+
+[shaft]                         # Feetech's drawing
+spline_dia_mm = 5.9             # output, 25 teeth
+rear_dia_mm = 6.0               # drawing 6.05, step 6.00
+rear_proud_mm = 4.1             # above the core: the rear shaft stands 0.7 mm out of the rear horn. step 3.90
+
+[connector]                     # two 3-pin 5264 sockets side by side on the rear face
+centre_from_axis_mm = 13.95     # drawing. step 14.05. The 12.5 in older Olivaw files is wrong
+window_x_mm = 5.0               # drawing 4.60, step 5.00
+window_half_width_mm = 9.5      # drawing. step 10.1: leave the opening 21 mm wide so that both plugs come out by hand
+socket_from_middle_mm = 5.2     # step: the pins stand at 2.8, 5.2 and 7.6 on each side
+plug_room_mm = 12.0             # [measure] free height behind the rear face to pull a plug straight out
+
+[compare]                       # how the official printed parts hold the same servo, measured in their CAD
+official_pocket_width_mm = 24.70        # SO-100 base, upper arm, lower arm: no free space at all, the case is pressed in
+official_gauge_zero_mm = [24.70, 31.80] # STL/Gauges/Gauge_0.STL: width, rail to rail
+official_gauge_tight_mm = [24.60, 31.70]

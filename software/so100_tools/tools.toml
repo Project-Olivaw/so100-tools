@@ -1,0 +1,74 @@
+# Written by hardware/cad/build.py from hardware/params.toml. Do not edit: change params.toml and run hardware/cad.sh.
+project = "M.A.N.I.T.A.S."
+
+[jaw]                       # angles of motor 6 from the docking angle, closing is negative
+empty_deg = -24
+open_deg = 76
+spread_rigid_deg = 0.7
+spread_closed_deg = 1.2
+spread_soft_deg = 2
+
+[rack]                      # metres and degrees; the seat is where the wrist frame W stands with a tool parked
+seat_u_m = 0.2
+seat_z_m = 0.11
+aim_m = -0.001          # it comes down into the slots this much beside the seat
+back_m = 0.04
+click_m = 0.0165
+up_m = 0.048
+station_deg = 20
+
+[tools.hook]
+code = 1
+meet_deg = -2
+soft = false
+tip_z_m = 0.112         # from the roll horn, along the roll axis
+grip_percent = 15
+mass_kg = 0.020          # calculated
+
+[tools.spatula]
+code = 2
+meet_deg = -4.5
+soft = false
+tip_z_m = 0.14         # from the roll horn, along the roll axis
+grip_percent = 12
+mass_kg = 0.025          # calculated
+
+[tools.tweezer]
+code = 3
+meet_deg = -7
+soft = false
+tip_z_m = 0.118         # from the roll horn, along the roll axis
+grip_percent = 20
+mass_kg = 0.017          # calculated
+
+[tools.fingers]
+code = 4
+meet_deg = -9.5
+soft = false
+tip_z_m = 0.106         # from the roll horn, along the roll axis
+grip_percent = 50
+mass_kg = 0.024          # calculated
+
+[tools.grab]
+code = 5
+meet_deg = -12
+soft = false
+tip_z_m = 0.121         # from the roll horn, along the roll axis
+grip_percent = 30
+mass_kg = 0.021          # calculated
+
+[tools.vee]
+code = 6
+meet_deg = -14.5
+soft = true
+tip_z_m = 0.114         # from the roll horn, along the roll axis
+grip_percent = 50
+mass_kg = 0.029          # calculated
+
+[tools.finray]
+code = 7
+meet_deg = -18.5
+soft = true
+tip_z_m = 0.124         # from the roll horn, along the roll axis
+grip_percent = 40
+mass_kg = 0.027          # calculated

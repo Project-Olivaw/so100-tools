@@ -1,0 +1,84 @@
+{
+ "play_mm_at_tip": {
+  "+x": 0.106,
+  "-x": 0.028,
+  "+y": 0.056,
+  "-y": 0.056,
+  "+z": 0.017,
+  "twist_deg": 0.313
+ },
+ "latch": {
+  "rate": 0.8745,
+  "most_mm": 2.5559,
+  "side_n": 2.235,
+  "strain": 0.0139,
+  "seat_pull_n": [
+   1.3,
+   0.87,
+   0.71
+  ],
+  "push_in_n": [
+   2.17,
+   2.89,
+   3.49
+  ],
+  "hold_n": 20.0,
+  "bite_mm": 1.4259
+ },
+ "click_window_mm": [
+  15.0,
+  17.0
+ ],
+ "tools": {
+  "hook": {
+   "grams": 20.0,
+   "grip_n": 4.9,
+   "stress_across_layers_mpa": 3.1,
+   "docked_gap_mm": 1.5
+  },
+  "spatula": {
+   "grams": 24.7,
+   "grip_n": 3.0,
+   "stress_across_layers_mpa": 8.3,
+   "docked_gap_mm": 5.5
+  },
+  "tweezer": {
+   "grams": 16.5,
+   "grip_n": 6.1,
+   "stress_across_layers_mpa": 4.8,
+   "docked_gap_mm": 10.7
+  },
+  "fingers": {
+   "grams": 24.1,
+   "grip_n": 17.5,
+   "stress_across_layers_mpa": 7.0,
+   "docked_gap_mm": 9.7
+  },
+  "grab": {
+   "grams": 21.1,
+   "grip_n": 8.9,
+   "stress_across_layers_mpa": 1.7,
+   "docked_gap_mm": 13.6
+  },
+  "vee": {
+   "grams": 29.1,
+   "grip_n": 16.0,
+   "stress_across_layers_mpa": 2.3,
+   "docked_gap_mm": 11.0
+  },
+  "finray": {
+   "grams": 27.0,
+   "grip_n": 11.6,
+   "stress_across_layers_mpa": 2.1,
+   "docked_gap_mm": 11.0
+  }
+ },
+ "grab_ml": 27.4,
+ "mass_g": {
+  "arm_side": 49.0,
+  "official_parts": 58.0,
+  "fingers": 24.1,
+  "heaviest_tool": "vee",
+  "heaviest_g": 29.1
+ }
+}

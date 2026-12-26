@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+*.pyc
+
+# 17 MB, written by hardware/cad/cad.sh build; the manual pictures are drawn from it
+hardware/cad/so100-tools-assembly.step

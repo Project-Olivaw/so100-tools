@@ -1,0 +1,14 @@
+# How one arm and its rack differ from the drawing. `python -m so100_tools teach` writes the real one as arm.toml: do not copy these numbers.
+taught = false
+signs = [1, 1, 1, 1, 1]              # does LeRobot count each joint the way the model does?
+zeros = [0.0, 0.0, 0.0, 0.0, 0.0]    # LeRobot's degrees when the model is at 0
+percent_at_empty = 0                 # LeRobot's gripper value at the stop of the bare wrist
+percent_per_deg = 1
+
+[stations]                           # tool = pan angle in degrees
+fingers = 30
+finray = 50
+vee = 70
+grab = 90
+
+[trims]                              # tool = five small corrections in degrees

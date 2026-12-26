@@ -1,0 +1,19 @@
+[project]
+name = "so100-tools"
+version = "0.1.0"
+description = "Tool changing for the SO-100 robot arm: which tool is on, and the moves that change it"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["so100_tools"]
+
+[tool.ruff]
+line-length = 170

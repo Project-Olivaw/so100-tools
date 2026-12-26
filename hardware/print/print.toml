@@ -1,0 +1,295 @@
+# Every printed part: which plastic, with which care. `./print.sh` turns this into ready OrcaSlicer files and PRINT.md.
+# How each part lies on the bed is in cad/parts.py: the stubs and the latch lie on their side, because their layers must run along them; the sockets
+# stand on their mouth, because the shape of the opening is what must fit.
+
+max_hours = 7
+status = "**Print bed 1 only, and try it in the hand. Everything else waits for its result.** Designed, calculated and sliced; no part of this has been printed yet."
+
+[steps]
+"1 hand test" = "One stub, one latch and a spare, one socket, one slot of the rack. Screw the latch into the stub and push the socket on: it must click, not rattle, and not come off when you pull. Then slide the slot into the socket's groove: now it must come off with two fingers. Write down what you felt before you print anything else."
+"2 other gaps" = "Only when the socket of bed 1 is too tight or rattles: one dot is 0.10 mm, two dots 0.22 mm, bed 1 is 0.15 mm. Write the good number into [stub] gap_mm of params.toml, run cad.sh and print.sh."
+"3 wrist" = "WAITS for bed 1. The parts that replace the standard gripper. Keep the old ones: with them the arm is an unchanged SO-100 again."
+"4 tools" = "WAITS for bed 1. Standard fingers first: with them the arm does what it did before. Then only the tools you want."
+"5 soft tips" = "WAITS for bed 1. TPU: dry the spool first, print slowly."
+"6 tough tools" = "WAITS for bed 1. Blade and hook bend, so they are PETG."
+"7 rack" = "WAITS for bed 1. One plate and one foot for each tool in the rack, two keys between neighbours."
+"8 cards" = "WAITS for bed 1. The printer stops once for black. One card for each tool."
+"9 extras" = "WAITS for bed 1. The door with a mast for the wrist camera, and the grip that makes a hand tool of the wrist."
+
+[[part]]
+stl = "cad/stl/test_stub.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 hand test"
+supports = true
+walls = "5"
+note = "the arm's stub on a handle. Clean the support off the slanted faces."
+
+[[part]]
+stl = "cad/stl/latch.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 hand test"
+qty = 2
+infill = "100%"
+note = "one and a spare; lies on its SIDE, so that the layers run along the thin leaf: it bends at every change and would snap between layers if it stood up. Never turn it in the slicer."
+
+[[part]]
+stl = "cad/stl/test_shoe.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 hand test"
+note = "a bare socket, like the one in every tool."
+
+[[part]]
+stl = "cad/stl/test_plate.stl"
+spool = "black PETG"
+use = "fit"
+step = "1 hand test"
+note = "one slot of the rack."
+
+[[part]]
+stl = "cad/stl/test_shoe_tight.stl"
+spool = "black PETG"
+use = "fit"
+step = "2 other gaps"
+optional = true
+note = "one dot: 0.10 mm."
+
+[[part]]
+stl = "cad/stl/test_shoe_loose.stl"
+spool = "black PETG"
+use = "fit"
+step = "2 other gaps"
+optional = true
+note = "two dots: 0.22 mm."
+
+[[part]]
+stl = "cad/stl/wrist_body.stl"
+spool = "white Rapid PETG"
+use = "fit"
+step = "3 wrist"
+supports = true
+walls = "5"
+note = "supports under the stub and the hub; clean the slanted faces of the stub well."
+
+[[part]]
+stl = "cad/stl/wrist_door.stl"
+spool = "white Rapid PETG"
+use = "fit"
+step = "3 wrist"
+
+[[part]]
+stl = "cad/stl/knuckle.stl"
+spool = "white Rapid PETG"
+use = "fit"
+step = "3 wrist"
+supports = true
+walls = "5"
+
+[[part]]
+stl = "cad/stl/latch.stl"
+spool = "black PETG"
+use = "fit"
+step = "3 wrist"
+qty = 4
+infill = "100%"
+note = "two and two spares; lies on its SIDE, so that the layers run along the thin leaf: it bends at every change and would snap between layers if it stood up. Never turn it in the slicer."
+
+[[part]]
+stl = "cad/stl/fingers_half.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 tools"
+qty = 2
+
+[[part]]
+stl = "cad/stl/rail_shoe_card.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 tools"
+qty = 2
+note = "with a frame for the card: the fixed half of the soft tools."
+
+[[part]]
+stl = "cad/stl/rail_shoe.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 tools"
+qty = 2
+note = "the moving half of the soft tools."
+
+[[part]]
+stl = "cad/stl/tweezer_fixed.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 tools"
+
+[[part]]
+stl = "cad/stl/tweezer_moving.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 tools"
+
+[[part]]
+stl = "cad/stl/grab_half.stl"
+spool = "orange PLA+"
+use = "fit"
+step = "4 tools"
+qty = 2
+note = "the sloped floor needs no support."
+
+[[part]]
+stl = "cad/stl/vee_fixed.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "5 soft tips"
+
+[[part]]
+stl = "cad/stl/vee_moving.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "5 soft tips"
+
+[[part]]
+stl = "cad/stl/finray_fixed.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "5 soft tips"
+
+[[part]]
+stl = "cad/stl/finray_moving.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "5 soft tips"
+
+[[part]]
+stl = "cad/stl/spatula_fixed.stl"
+spool = "red PETG"
+use = "fit"
+step = "6 tough tools"
+
+[[part]]
+stl = "cad/stl/spatula_moving.stl"
+spool = "red PETG"
+use = "fit"
+step = "6 tough tools"
+supports = true
+
+[[part]]
+stl = "cad/stl/hook_fixed.stl"
+spool = "red PETG"
+use = "fit"
+step = "6 tough tools"
+supports = true
+
+[[part]]
+stl = "cad/stl/hook_moving.stl"
+spool = "red PETG"
+use = "fit"
+step = "6 tough tools"
+supports = true
+
+[[part]]
+stl = "cad/stl/rack_plate.stl"
+spool = "white PLA+"
+use = "strong"
+step = "7 rack"
+qty = 4
+note = "lies on its flat face, no supports."
+
+[[part]]
+stl = "cad/stl/rack_foot.stl"
+spool = "black PLA+"
+use = "fast"
+step = "7 rack"
+qty = 4
+
+[[part]]
+stl = "cad/stl/rack_key.stl"
+spool = "black PLA+"
+use = "fit"
+step = "7 rack"
+qty = 6
+
+[[part]]
+stl = "cad/stl/card_4_fingers.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/card_7_finray.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/card_6_vee.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/card_5_grab.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/card_3_tweezer.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/card_2_spatula.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/card_1_hook.stl"
+spool = "white PLA+"
+use = "fine"
+step = "8 cards"
+swap_mm = 1.0
+swap_to = "black PLA+"
+
+[[part]]
+stl = "cad/stl/wrist_door_camera.stl"
+spool = "white Rapid PETG"
+use = "fit"
+step = "9 extras"
+optional = true
+supports = true
+note = "takes the place of the door; for a 32 x 32 mm camera board."
+
+[[part]]
+stl = "cad/stl/hand_trigger.stl"
+spool = "white Rapid PETG"
+use = "fit"
+step = "9 extras"
+optional = true
+supports = true
+note = "bolts to the knuckle with the same screws."
+
+[[part]]
+stl = "cad/stl/hand_grip.stl"
+spool = "white PLA+"
+use = "show"
+step = "9 extras"
+optional = true
+supports = true

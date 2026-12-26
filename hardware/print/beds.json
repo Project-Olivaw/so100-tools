@@ -1,0 +1,285 @@
+[
+ {
+  "file": "black-petg/01-hand-test.3mf",
+  "step": "1 hand test",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "test_plate",
+   "test_stub",
+   "test_shoe",
+   "latch 1",
+   "latch 2"
+  ],
+  "ok": true,
+  "grams": 16.1,
+  "hours": 1.19,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/02-other-gaps.3mf",
+  "step": "2 other gaps",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "test_shoe_loose (optional)",
+   "test_shoe_tight (optional)"
+  ],
+  "ok": true,
+  "grams": 10.7,
+  "hours": 0.78,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-petg/03-wrist.3mf",
+  "step": "3 wrist",
+  "spool": "black PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "latch 1",
+   "latch 2",
+   "latch 3",
+   "latch 4"
+  ],
+  "ok": true,
+  "grams": 1.8,
+  "hours": 0.23,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/04-wrist.3mf",
+  "step": "3 wrist",
+  "spool": "white Rapid PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wrist_body",
+   "wrist_door",
+   "knuckle"
+  ],
+  "ok": true,
+  "grams": 53.8,
+  "hours": 3.92,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/05-tools.3mf",
+  "step": "4 tools",
+  "spool": "orange PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "tweezer_fixed",
+   "fingers_half 1",
+   "fingers_half 2",
+   "grab_half 1",
+   "grab_half 2",
+   "rail_shoe 1",
+   "rail_shoe 2",
+   "rail_shoe_card 1",
+   "rail_shoe_card 2",
+   "tweezer_moving"
+  ],
+  "ok": true,
+  "grams": 88.4,
+  "hours": 5.96,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/06-soft-tips.3mf",
+  "step": "5 soft tips",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "finray_moving",
+   "finray_fixed",
+   "vee_fixed",
+   "vee_moving"
+  ],
+  "ok": true,
+  "grams": 23.3,
+  "hours": 2.75,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "red-petg/07-tough-tools.3mf",
+  "step": "6 tough tools",
+  "spool": "red PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "spatula_fixed",
+   "hook_fixed",
+   "spatula_moving",
+   "hook_moving"
+  ],
+  "ok": true,
+  "grams": 49.1,
+  "hours": 3.78,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/08-rack-1.3mf",
+  "step": "7 rack",
+  "spool": "black PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "rack_foot 1",
+   "rack_foot 2"
+  ],
+  "ok": true,
+  "grams": 29.8,
+  "hours": 0.85,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/09-rack-2.3mf",
+  "step": "7 rack",
+  "spool": "black PLA+",
+  "use": "fast",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "rack_foot 3",
+   "rack_foot 4"
+  ],
+  "ok": true,
+  "grams": 29.8,
+  "hours": 0.85,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/10-rack.3mf",
+  "step": "7 rack",
+  "spool": "black PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "rack_key 1",
+   "rack_key 2",
+   "rack_key 3",
+   "rack_key 4",
+   "rack_key 5",
+   "rack_key 6"
+  ],
+  "ok": true,
+  "grams": 2.3,
+  "hours": 0.16,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/11-rack-1.3mf",
+  "step": "7 rack",
+  "spool": "white PLA+",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "rack_plate 1",
+   "rack_plate 2"
+  ],
+  "ok": true,
+  "grams": 60.1,
+  "hours": 2.72,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/12-rack-2.3mf",
+  "step": "7 rack",
+  "spool": "white PLA+",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "rack_plate 3",
+   "rack_plate 4"
+  ],
+  "ok": true,
+  "grams": 60.1,
+  "hours": 2.72,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/13-cards-pause-for-black-pla.3mf",
+  "step": "8 cards",
+  "spool": "white PLA+",
+  "use": "fine",
+  "swap_mm": 1.0,
+  "swap_to": "black PLA+",
+  "parts": [
+   "card_1_hook",
+   "card_2_spatula",
+   "card_3_tweezer",
+   "card_4_fingers",
+   "card_5_grab",
+   "card_6_vee",
+   "card_7_finray"
+  ],
+  "ok": true,
+  "grams": 1.7,
+  "hours": 0.14,
+  "warnings": [],
+  "pause": [
+   1.16
+  ]
+ },
+ {
+  "file": "white-pla/14-extras.3mf",
+  "step": "9 extras",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "hand_grip (optional)"
+  ],
+  "ok": true,
+  "grams": 40.0,
+  "hours": 1.88,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-rapid-petg/15-extras.3mf",
+  "step": "9 extras",
+  "spool": "white Rapid PETG",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "wrist_door_camera (optional)",
+   "hand_trigger (optional)"
+  ],
+  "ok": true,
+  "grams": 20.4,
+  "hours": 1.74,
+  "warnings": [],
+  "pause": []
+ }
+]

@@ -1,0 +1,14 @@
+# What exists already
+
+Looked up on 2026-12-25 at the sources. We are not the first with a tool changer for this family of arms, and we say so.
+
+| Project | What it is | Licence | What we learn from it |
+| --- | --- | --- | --- |
+| [chaseab/so101-toolchanger](https://github.com/chaseab/so101-toolchanger) | A passive twist lock behind the gripper of the SO-101: three steel pins in V seats, sprung balls, closed by a 45 degree wrist roll. 100 of 100 cycles on a real arm on 2 November 2026, 14.7 s for a pick and a put-back | CERN-OHL-W-2.0, code GPL-3.0-or-later, docs CC BY 4.0 | That the SO-101 can do this at all, and the only measured numbers of how badly such an arm finds a point: the error without correction is largest upwards, and the servos stop beside their goal by friction. Our simulation uses those friction and stiffness numbers. No geometry or code was taken |
+| [SwapBot](https://personalrobotics.cs.washington.edu/SwapBot-Wild/), papers [2612.00125](https://arxiv.org/abs/2612.00125) and [2610.40646](https://arxiv.org/abs/2610.40646) | Everyday tools as end-effectors on large arms, held by a permanent magnet, let go by an electromagnet; people collect data with the same tools by hand | hardware CC BY-NC-SA 4.0 | The idea that a tool can do the hard part of a skill, and that a policy should be told which tool is on. Nothing of it is in this folder: its licence does not allow commercial use and does not fit with ours |
+| [Passive changer, UC Berkeley, CASE 2018](https://goldberg.berkeley.edu/pubs/CASE2018-ron-tool-changer-submitted.pdf) | Printed, passive, for a Fetch robot and a YuMi: 92 of 100 | see the paper | All its failures came from the arm's position. So the entry has to forgive more than the arm errs |
+| [Changer of Monash University](https://researchdata.edu.au/3d-printed-robot-tool-changer/false) | Printed, passive, low cost | CC BY 4.0 | One more proof that printed parts are enough |
+| Grippers for the same arm: [ParaFlex](https://github.com/FrederikHasecke/paraflex-gripper) (Apache-2.0), [parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) (CC BY 4.0), [Grip4SO101](https://github.com/XiujinLiu/Grip4SO101) (MIT), [Jenga gripper](https://github.com/casparroederattum/so101-jenga-gripper) (Apache-2.0), the official compliant gripper | Better fixed grippers | as named | What people miss in the standard jaws: grip on round and soft things, reach into narrow places. Each of them is bolted on; none changes by itself |
+| Fork holders of CNC machines | A fork grips a groove round the tool holder | old and free | The groove. In ours the fork also opens the latch |
+
+What we did not find in our search: a changer for this arm where motor 6 stays on the arm and drives the two halves of the tool directly, and where the rack itself opens the latch. Not finding something is no proof that it does not exist.

@@ -1,0 +1,138 @@
+[
+ {
+  "id": "H1",
+  "title": "Latch into the stub",
+  "tag": "",
+  "need": [
+   "1 x latch",
+   "1 x M2 x 5 screw"
+  ],
+  "img": "h1",
+  "text": "Clean the support off the slanted faces of the stub first: they centre the tool. Lay the latch in its pocket, nose outwards and next to the thick end. The screw sits in a slot: leave it a quarter turn loose."
+ },
+ {
+  "id": "H2",
+  "title": "Socket on, and set the latch",
+  "tag": "",
+  "need": [
+   "1 x test socket"
+  ],
+  "img": "h2",
+  "text": "Push the socket on until it clicks and stands on the shoulder. Now push the latch's foot towards the closed end, so that the nose pulls the socket down, and tighten the screw through the opening. Not too hard: it cuts its own thread in plastic."
+ },
+ {
+  "id": "H3",
+  "title": "The slot lets it go",
+  "tag": "",
+  "need": [
+   "1 x test slot"
+  ],
+  "img": "h3",
+  "text": "Slide the slot into the socket's groove from the side, as the arm does it from above. All the way in, the plate holds the nose back. Now pull the stub out with two fingers."
+ },
+ {
+  "id": "A1",
+  "title": "Three inserts",
+  "tag": "soldering iron, 230 degrees",
+  "need": [
+   "3 x M3 insert",
+   "1 x wrist body"
+  ],
+  "img": "a1",
+  "text": "Flush with the face or a little below it."
+ },
+ {
+  "id": "A2",
+  "title": "Wrist body on the arm",
+  "tag": "",
+  "need": [
+   "4 x M3 x 6"
+  ],
+  "img": "a2",
+  "text": "From inside the pocket, on the horn of motor 5, with the stub on the side where the fixed jaw was."
+ },
+ {
+  "id": "A3",
+  "title": "Knuckle on motor 6",
+  "tag": "",
+  "need": [
+   "1 x motor 6",
+   "1 x knuckle",
+   "8 x M3 x 6"
+  ],
+  "img": "a3",
+  "text": "On the bench. Four screws into the driven horn, four into the free horn behind. The motor can be anywhere in its turn: the calibration finds it."
+ },
+ {
+  "id": "A4",
+  "title": "Motor into the wrist",
+  "tag": "",
+  "need": [],
+  "img": "a4",
+  "text": "It slides in from the side of the camera, by hand, cable first through the open side. If it does not go in, look for a crumb first."
+ },
+ {
+  "id": "A5",
+  "title": "Door",
+  "tag": "",
+  "need": [
+   "1 x door",
+   "3 x M3 x 8"
+  ],
+  "img": "a5",
+  "text": "It presses on the two rails of the motor. The knuckle must turn freely until it meets the door's edge: that stop is the zero of the gripper."
+ },
+ {
+  "id": "A6",
+  "title": "Latches",
+  "tag": "x 2",
+  "need": [
+   "2 x latch",
+   "2 x M2 x 5 screw"
+  ],
+  "img": "a6",
+  "text": "As in H1 and H2, with the real tool: click it on, push the foot, tighten."
+ },
+ {
+  "id": "B1",
+  "title": "Card",
+  "tag": "for every tool",
+  "need": [],
+  "img": "b1",
+  "text": "A drop of glue, bars outwards, the bar's end with the larger edge next to the arm. The camera and you can read from it which tool this is."
+ },
+ {
+  "id": "B2",
+  "title": "Soft tips",
+  "tag": "`finray` and `vee`",
+  "need": [
+   "2 x M3 insert",
+   "2 x M3 x 8"
+  ],
+  "img": "b2",
+  "text": "One insert in the end of each rail. Slide the soft tip on from the open side and close it with one screw."
+ },
+ {
+  "id": "C1",
+  "title": "Plate on its foot",
+  "tag": "for every station",
+  "need": [
+   "1 x rack plate",
+   "1 x rack foot",
+   "2 x M3 insert",
+   "2 x M3 x 8"
+  ],
+  "img": "c1",
+  "text": "Inserts into the plate from below, screws through the foot. The thin edge of the plate is up. The pictures show the plate in ice blue; the print file has it in black."
+ },
+ {
+  "id": "C2",
+  "title": "Side by side",
+  "tag": "",
+  "need": [
+   "2 x key"
+  ],
+  "img": "c2",
+  "text": "Two keys join neighbours. The feet make a part of a ring: its centre must be the axis on which the arm turns, 218 mm from the inner edges."
+ }
+]
